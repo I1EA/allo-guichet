@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allo Guichet</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,560&family=Noto+Naskh+Arabic:wght@500&family=Outfit:wght@400;560&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stripe"></div>
+  <header class="top">
+    <h1 class="brand">Allo Guichet<span>ألو الشباك</span></h1>
+    <p class="lede">Un guichet de proximité au téléphone. On parle français ou darija. Une personne confirme le rendez-vous.</p>
+  </header>
+  <p class="notice">Démonstration pour le Twilio Voice AI Hackathon. Ce n'est pas une administration, ni la DGSN, ni la CNSS, ni une université. Les dossiers et les horaires sont fictifs.</p>
+  <section class="hero">
+    <article class="panel">
+      <h2>Ce que la ligne fait</h2>
+      <ol class="clean">
+        <li>Elle écoute la démarche : certificat de résidence, extrait de naissance, renouvellement de CIN, attestation de scolarité, ou première affiliation CNSS.</li>
+        <li>Elle dit quelles pièces apporter, sans demander le numéro de la carte.</li>
+        <li>Elle propose un créneau dans une ville du jeu d'essai et le bloque en attente du guichetier.</li>
+        <li>Le guichetier confirme, déplace ou annule. Au rappel, Salma lit la décision.</li>
+      </ol>
+      <div class="row">
+        <a class="button solid" href="/simulate">Essayer sans téléphone</a>
+        <a class="button" href="/staff">Bureau du guichetier</a>
+        <a class="button" href="/try">Être rappelé</a>
+      </div>
+    </article>
+    <aside class="panel">
+      <h2>Voix</h2>
+      <p>Français au départ. Si vous dites « darija », ou si vous parlez arabe, Salma écoute le marocain quand la ligne Twilio l'accepte, et répond en arabe standard. Il n'existe pas de voix darija sur ce relais.</p>
+      <p>Touche 1 : français. Touche 2 : arabe. Vous pouvez couper la parole à Salma.</p>
+    </aside>
+  </section>
+  <footer>Piste 1 du hackathon · Conversation Relay · code sous licence MIT</footer>
+</body>
+</html>

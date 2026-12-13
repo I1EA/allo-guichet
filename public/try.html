@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rappel · Allo Guichet</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,560&family=Outfit:wght@400;560&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stripe"></div>
+  <header class="top">
+    <h1 class="brand">Être rappelé</h1>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/simulate">Simulateur</a>
+      <a href="/staff">Guichetier</a>
+      <a class="current" href="/try">Rappel</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="panel">
+      <h2>Twilio appelle un numéro vérifié</h2>
+      <p>Un compte d'essai ne peut appeler que les numéros vérifiés dans la console. Le numéro doit aussi figurer dans OUTBOUND_ALLOWLIST. Aucune carte bancaire n'est demandée par cette page.</p>
+      <form id="call-form">
+        <label>Numéro au format international
+          <input id="to" type="text" placeholder="+2126XXXXXXXX" autocomplete="tel">
+        </label>
+        <label>Référence, si vous rappelez pour un dossier
+          <input id="ref" type="text" placeholder="AG-1042">
+        </label>
+        <label>Jeton, seulement si cette page est ouverte via le tunnel
+          <input id="token" type="password" autocomplete="off">
+        </label>
+        <button class="button solid" type="submit">Appeler ce numéro</button>
+      </form>
+      <p id="result" class="meta"></p>
+    </section>
+  </main>
+  <script src="/try.js"></script>
+</body>
+</html>

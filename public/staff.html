@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guichetier · Allo Guichet</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,560&family=Outfit:wght@400;560&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stripe"></div>
+  <header class="top">
+    <h1 class="brand">Bureau du guichetier</h1>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/simulate">Simulateur</a>
+      <a class="current" href="/staff">Guichetier</a>
+      <a href="/try">Rappel</a>
+    </nav>
+  </header>
+  <p class="notice">Une personne confirme chaque rendez-vous. Depuis un tunnel public, le serveur demande le code STAFF_PIN. En local, la page est ouverte.</p>
+  <main class="wrap grid-2">
+    <section>
+      <h2>En attente</h2>
+      <div id="pending" class="cards"></div>
+      <h2>Messages</h2>
+      <div id="handoffs" class="cards"></div>
+    </section>
+    <section>
+      <h2>Confirmés</h2>
+      <div id="confirmed" class="cards"></div>
+      <form id="pin-form">
+        <label>Code guichetier, si la page répond 401
+          <input id="pin" type="password" autocomplete="off">
+        </label>
+        <button class="button" type="submit">Enregistrer le code dans ce navigateur</button>
+      </form>
+    </section>
+  </main>
+  <script src="/staff.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulateur · Allo Guichet</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,560&family=Noto+Naskh+Arabic:wght@500&family=Outfit:wght@400;560&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stripe"></div>
+  <header class="top">
+    <h1 class="brand">Sans téléphone<span>نفس العقل، بدون مكالمة</span></h1>
+    <nav>
+      <a href="/">Accueil</a>
+      <a class="current" href="/simulate">Simulateur</a>
+      <a href="/staff">Guichetier</a>
+      <a href="/try">Rappel</a>
+    </nav>
+  </header>
+  <p class="notice" id="mode">Chargement…</p>
+  <main class="split">
+    <section class="phone" aria-label="Appel simulé">
+      <div class="screen">
+        <header>
+          <span class="badge" id="lang">fr-FR</span>
+          <strong>Salma</strong>
+          <div class="meta">Guichet démo · +212 600 000 001</div>
+        </header>
+        <div class="log" id="log"></div>
+        <div class="chips" id="chips"></div>
+        <form class="composer" id="form">
+          <textarea id="text" rows="2" placeholder="Écrivez en français ou en darija" aria-label="Votre phrase"></textarea>
+          <button class="button solid" type="submit">Dire</button>
+        </form>
+      </div>
+    </section>
+    <section class="desk">
+      <h2>Bureau du guichetier</h2>
+      <p class="meta">La même base que l'appel. Confirmez le dossier pendant la répétition, puis redemandez où il en est.</p>
+      <div id="desk" class="cards"></div>
+      <div class="row">
+        <button class="button" id="reset" type="button">Remettre le numéro d'essai à zéro</button>
+      </div>
+      <h2>Outils de ce tour</h2>
+      <div id="trace" class="trace">Aucun outil pour l'instant.</div>
+    </section>
+  </main>
+  <script src="/simulate.js"></script>
+</body>
+</html>

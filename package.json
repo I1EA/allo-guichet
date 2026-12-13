@@ -1,0 +1,20 @@
+{
+  "name": "allo-guichet",
+  "version": "1.0.0",
+  "description": "French and Moroccan Arabic voice desk that prepares everyday paperwork and lets a clerk confirm the appointment. Twilio Conversation Relay entry.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "demo": "node --disable-warning=ExperimentalWarning src/cli.js --demo",
+    "simulate": "node --disable-warning=ExperimentalWarning src/cli.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
