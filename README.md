@@ -187,9 +187,17 @@ The tests cover the desk (no double booking, no ID number stored, weekend hours)
 - `src/server.js` HTTP, the simulator, the clerk API, and the Conversation Relay socket
 - `src/twiml.js` the `<ConversationRelay>` document
 - `src/agent.js` turns, barge-in, language changes, silence on a return call
-- `src/mock-llm.js` the rehearsal brain used without a key
 - `src/llm.js` Gemini streaming, used only when a key is set
+- `src/mock-llm.js` the rehearsal brain used without a key
 - `src/tools.js` and `src/store.js` procedures, slots, bookings, clerk notes
 - `src/catalog.js` the five synthetic procedures and six fictional desks
+- `src/config.js` environment variable parsing and defaults
+- `src/languages.js` French/Arabic speech and recognition profile switching
+- `src/prompts.js` system prompts for French and Arabic turns
+- `src/scrub.js` strips national ID numbers and sensitive dictation from transcripts
+- `src/signature.js` Twilio webhook signature validation
+- `src/time.js` timezone and opening-hours helpers
+- `src/calls.js` outbound call allowlist and rate limiting
+- `src/cli.js` terminal demo and simulator entry point
 - `public/` the local caller, the clerk desk, and the return-call page
-- `SUBMISSION.md` text for the Devpost form
+- `SUBMISSION.md` submission notes
