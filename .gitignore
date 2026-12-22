@@ -1,9 +1,20 @@
+# Dependencies
 node_modules/
+
+# Environment files
 .env
 .env.*
 !.env.example
+
+# Local SQLite databases and journals
 data/*.sqlite
 data/*.sqlite-*
 data/*.sqlite-journal
+
+# Logs
 *.log
+npm-debug.log*
+
+# OS files
 .DS_Store
+Thumbs.db
