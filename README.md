@@ -2,22 +2,60 @@
 
 Allo Guichet is a phone desk for everyday paperwork in Morocco. A caller speaks French or Moroccan Arabic (Darija). Salma, the voice agent, says which papers to bring, offers a time at a demonstration neighborhood desk, and holds that time until a person at the desk confirms it.
 
-This is a Track 1 entry for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/): a real-time voice agent on [Conversation Relay](https://www.twilio.com/docs/voice/conversationrelay). It is not a commune, not the DGSN, not a university, and not the CNSS. The offices, hours, and files are synthetic.
+This is a Track 1 entry for the Twilio Voice AI Hackathon: a real-time voice agent on Conversation Relay. It is not a commune, not the DGSN, not a university, and not the CNSS. The offices, hours, and files are synthetic.
 
-The license is MIT. Keep `LICENSE` at the repository root so the host shows it at the top of the repo page. Devpost requires that.
+The license is MIT. `LICENSE` is kept at the repository root so the host shows it at the top of the repo page. Devpost requires that.
 
-## What you do yourself
+## ⚠️ Regional note (Morocco)
+
+**Twilio free trials are currently unavailable in Morocco.** This means a live phone number could not be provisioned on this account, and a live Twilio call could not be completed during development.
+
+**However, the Conversation Relay integration is complete and written against Twilio's official TwiML and WebSocket specification.** The code in `src/twiml.js`, `src/agent.js`, and `src/server.js` is theoretically ready to run on Twilio: it returns a valid `<ConversationRelay>` document, connects to the `/relay` WebSocket, handles text turns, barge-in, language switching, and tool calls. If a Twilio account with Conversation Relay enabled were available (in a supported region, or with a promo code/upgraded account where trials are permitted), the live phone path would work as documented below.
+
+In the meantime, the entire project runs without any Twilio account:
+
+- `npm run demo` prints a full French-then-Darija conversation in the terminal.
+- `npm start` serves the same brain in the browser at `/simulate` and `/staff`.
+- No credit card, no Twilio account, and no API key are required for rehearsal mode.
+
+## Testing access for judges
+
+**Live phone number is unavailable due to Twilio trial restrictions in Morocco.**
+
+Judges can test the agent in any of the following ways:
+
+**Option A — Hosted simulator** (active during judging, 4–16 February 2027):
+- [Insert your cloudflared tunnel URL here, e.g. `https://xxxx.trycloudflare.com/simulate`]
+- Open `/simulate` to interact with Salma and the clerk desk on one screen.
+- Open `/staff` to see the clerk desk alone.
+
+**Option B — Run locally** (no accounts needed):
+```bash
+npm install
+npm run demo    # terminal conversation, no Twilio, no API key
+npm start       # then open http://localhost:8787/simulate
+```
+
+**Option C — Inspect the Conversation Relay integration**:
+- `src/twiml.js` — `<ConversationRelay>` TwiML generation
+- `src/agent.js` — turns, barge-in, language changes, return-call silence handling
+- `src/server.js` — `/relay` WebSocket handler, `/voice/inbound`, `/voice/outbound`, `/voice/action`
+- `src/tools.js` and `src/store.js` — SQLite tool calls for procedures, slots, bookings, clerk notes
+
+The test suite (`npm test`) covers the desk, language switching, barge-in, model failure fallback, Conversation Relay TwiML, Twilio signature checks, and the simulator HTTP API. It does not call Twilio or Gemini.
+
+## What you do yourself (if Twilio trials are available in your region)
 
 The code runs without your accounts. A live phone call needs accounts that only you can create. Do not enter a credit card at any step.
 
-1. Be at or above the age of majority where you live, and register on [twilio.devpost.com](https://twilio.devpost.com/). Morocco is not in the excluded list in the official rules. Read the [rules](https://twilio.devpost.com/rules) and the [Twilio privacy policy](https://www.twilio.com/en-us/legal/privacy) before you submit.
-2. Create a free Twilio trial at [twilio.com/try-twilio](https://www.twilio.com/try-twilio). No card is required. Verify your own mobile number when Twilio asks. A trial lasts 30 days and includes 75 voice minutes. Conversation Relay is **not** included on a trial.
-3. Request the hackathon promo code, one per person, from the [credit request form](https://forms.gle/ovVrkQKSnznaJCSC8). The deadline is **22 January 2027, 12:00 Pacific**. Twilio does not send codes from 23 December through 4 January, so send the form before 20 December 2026 if you can. Allow three business days. The code is worth 25 US dollars and expires **25 January 2027, 17:00 Pacific**.
-4. In the Twilio console, open Billing, choose **Add more funds** (or **Make payment**), open **Redeem promo code**, and apply the code. The [resources page](https://twilio.devpost.com/resources) describes this click path. If that screen asks for a credit card, stop. Do not add one. You can still rehearse with `npm run demo` and the local simulator.
-5. Create a free key at [Google AI Studio](https://aistudio.google.com/apikey) if you want open conversation. No card. The rehearsal mode needs no key.
-6. Record the video yourself. Upload it as a public YouTube video, under three minutes, with no copyrighted music.
-7. Put the project on a **public** GitHub, GitLab, or Bitbucket repository. Devpost does not accept a private link. This draft remote is private until you publish it somewhere public.
-8. Paste `SUBMISSION.md` into the Devpost form, then fill the phone number, the repository URL, and the YouTube URL before **25 January 2027, 17:00 Pacific**.
+  1. Be at or above the age of majority where you live, and register on twilio.devpost.com. Read the rules and the Twilio privacy policy before you submit.
+  2. Create a free Twilio trial at twilio.com/try-twilio (only if trials are available in your region). Verify your own mobile number when Twilio asks. A trial lasts 30 days and includes 75 voice minutes. Conversation Relay is **not** included on a trial.
+  3. Request the hackathon promo code, one per person, from the credit request form. The deadline is **22 January 2027, 12:00 Pacific**. Twilio does not send codes from 23 December through 4 January, so send the form before 20 December 2026 if you can. Allow three business days. The code is worth 25 US dollars and expires **25 January 2027, 17:00 Pacific**.
+  4. In the Twilio console, open Billing, choose **Add more funds** (or **Make payment**), open **Redeem promo code**, and apply the code. If that screen asks for a credit card, stop. Do not add one. You can still rehearse with `npm run demo` and the local simulator.
+  5. Create a free key at Google AI Studio if you want open conversation. No card. The rehearsal mode needs no key.
+  6. Record the video yourself. Upload it as a public YouTube video, under three minutes, with no copyrighted music.
+  7. Put the project on a **public** GitHub, GitLab, or Bitbucket repository. Devpost does not accept a private link.
+  8. Paste `SUBMISSION.md` into the Devpost form, then fill the phone number field as N/A (see Testing access above), the repository URL, and the YouTube URL before **25 January 2027, 17:00 Pacific**.
 
 ## Run it on your machine
 
@@ -31,13 +69,13 @@ npm run demo
 npm start
 ```
 
-Then open [http://localhost:8787/simulate](http://localhost:8787/simulate).
+Then open `http://localhost:8787/simulate`.
 
 `npm run demo` prints a full French-then-Darija conversation in the terminal. It does not use Twilio, a phone number, or an API key. `npm start` serves the same brain in the browser:
 
-- [http://localhost:8787/simulate](http://localhost:8787/simulate) is the caller and the clerk on one screen.
-- [http://localhost:8787/staff](http://localhost:8787/staff) is the clerk desk alone.
-- [http://localhost:8787/try](http://localhost:8787/try) asks Twilio to call a verified number. It stays quiet until the Twilio variables below are set.
+- `http://localhost:8787/simulate` is the caller and the clerk on one screen.
+- `http://localhost:8787/staff` is the clerk desk alone.
+- `http://localhost:8787/try` asks Twilio to call a verified number. It stays quiet until the Twilio variables below are set.
 
 The chips on the simulator follow the demo conversation. After Salma gives a reference, press **Confirmer** on the right, then ask where the file stands. She should say the clerk confirmed it.
 
@@ -85,7 +123,7 @@ If the model fails, Salma says she is leaving the request with the clerk, and th
 Copy `.env.example` to `.env`. Never commit `.env`.
 
 | Variable | Purpose |
-| --- | --- |
+|---|---|
 | `LLM_PROVIDER` | `mock` for the scripted rehearsal. `gemini` when `GEMINI_API_KEY` is set. |
 | `GEMINI_API_KEY` | Free Google AI Studio key. Leave empty to rehearse. |
 | `GEMINI_MODEL` | Default `gemini-2.5-flash`. |
@@ -109,31 +147,32 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 
 `GET /api/health` reports the mode and the speech profile. It does not report secrets.
 
-## Twilio console
+## Twilio console (if trials are available in your region)
 
 Do this after the promo code is on the account. Conversation Relay will not connect on an un-upgraded trial.
 
 1. Console home: copy **Account SID** and **Auth Token** into `.env`.
 2. Phone Numbers, Buy a number, or use the trial number. It must have Voice. Copy it into `TWILIO_PHONE_NUMBER`.
-3. Start a tunnel from the same machine. [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) does not need an account:
+3. Start a tunnel from the same machine. cloudflared does not need an account:
 
-   ```bash
-   cloudflared tunnel --url http://127.0.0.1:8787
-   ```
+```bash
+cloudflared tunnel --url http://127.0.0.1:8787
+```
 
-   Put the `https://....trycloudflare.com` URL in `PUBLIC_BASE_URL` with no trailing slash. Restart `npm start` after you change `.env`. The tunnel URL changes when cloudflared restarts, so update both the env variable and the console webhook.
+Put the `https://....trycloudflare.com` URL in `PUBLIC_BASE_URL` with no trailing slash. Restart `npm start` after you change `.env`. The tunnel URL changes when cloudflared restarts, so update both the env variable and the console webhook.
+
 4. On the phone number, under Voice configuration, **A call comes in**: Webhook, `POST`, `https://YOUR-TUNNEL/voice/inbound`. Save.
 5. The server listens on `127.0.0.1` by default. The tunnel on the same machine can reach it. Do not open the clerk desk through the public URL unless `STAFF_PIN` is set. Use `http://localhost:8787/staff` while you record.
-6. Call the Twilio number, or open `/try` and enter the verified number that is also in `OUTBOUND_ALLOWLIST`. A trial can only call verified numbers. A return call spends Twilio minutes, not an international call from your handset. Calling a US Twilio number from a Moroccan mobile can cost you carrier fees, so prefer the return call while you practice.
+6. Call the Twilio number, or open `/try` and enter the verified number that is also in `OUTBOUND_ALLOWLIST`. A trial can only call verified numbers. A return call spends Twilio minutes, not an international call from your handset.
 7. If Twilio returns error 64101 before the socket opens, the voice or language code was rejected. Switch to the fallback voices in the table, set `TURN_DETECTION=false`, or set `ARABIC_STT_LANGUAGE` to `ar-EG`. The French call should still connect, because Arabic recognition is added only when the caller switches.
 8. If the webhook returns 403, `PUBLIC_BASE_URL` does not match the URL Twilio requested. It must be `https`, with no trailing slash, and the path Twilio posts to.
 9. Watch Billing, Overview. The promo code is the whole budget. Set a usage trigger if the console offers one. Five return calls per number per hour are refused by this server so a public page cannot drain the credit.
 
-## After the credit expires
+## After the credit expires / regional restriction
 
-Judging runs from 4 February 2027 through 16 February 2027. The promo credit expires when submissions close, on 25 January 2027 at 17:00 Pacific. Do not add a card to keep the number alive in February. Judges are allowed to score from the written description and the video alone. Record the live call while the credit is still on the account. In the Devpost testing notes, give the phone number and say that a live call depends on the remaining credit.
+Because Twilio trials are unavailable in Morocco, this submission does not include a dialable phone number. Judges should use the hosted simulator link or run locally as described in **Testing access for judges** above.
 
-If you can keep the Node process running through judging without paying, point the webhook at it and leave the number in the form. Stop the tunnel and release the number when you no longer want calls.
+If a Twilio account with Conversation Relay were available in a supported region, the live path would work as follows: judging runs from 4 February 2027 through 16 February 2027. The promo credit expires when submissions close, on 25 January 2027 at 17:00 Pacific. Do not add a card to keep the number alive in February. Judges are allowed to score from the written description and the video alone. Record the live call while the credit is still on the account.
 
 ## Tests
 
