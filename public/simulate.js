@@ -17,7 +17,7 @@ const chips = [
 ];
 
 document.querySelector("#chips").innerHTML = chips
-  .map((line) => `<button type="button">${line}</button>`)
+  .map((line) => `<button type="button">${escapeHtml(line)}</button>`)
   .join("");
 document.querySelector("#chips").addEventListener("click", (event) => {
   if (event.target.tagName !== "BUTTON") return;
@@ -90,14 +90,18 @@ function renderReply(payload) {
   let current = "";
   for (const message of payload.messages || []) {
     if (message.type !== "text") continue;
-    current += message.token;
+    current += message.token ?? "";
     if (message.last) {
-      bubbles.push(current.trim());
+      const clean = current.trim();
+      if (clean) bubbles.push(clean);
       current = "";
     }
   }
-  if (current.trim()) bubbles.push(current.trim());
-  for (const bubble of bubbles) addBubble("agent", bubble, payload.language === "ar" ? "arabe standard" : "français");
+  const tail = current.trim();
+  if (tail) bubbles.push(tail);
+  for (const bubble of bubbles) {
+    addBubble("agent", bubble, payload.language === "ar" ? "arabe standard" : "français");
+  }
   const tools = (payload.trace || []).map((item) => `${item.tool} · ${item.detail}`).join("\n");
   trace.textContent = tools || "Aucun outil sur ce tour.";
   log.scrollTop = log.scrollHeight;
@@ -112,31 +116,38 @@ function renderDesk(data) {
   }
   const cards = pending.map((booking) => {
     const options = (booking.alternatives || [])
-      .map((slot) => `<option value="${slot.id}">${slot.label_fr}</option>`)
+      .map((slot) => `<option value="${escapeHtml(slot.id)}">${escapeHtml(slot.label_fr)}</option>`)
       .join("");
     return `<article class="card">
       <h3>${escapeHtml(booking.ref)} · ${escapeHtml(booking.title_fr)}</h3>
       <p class="meta">${escapeHtml(booking.caller_name || "Sans nom")} · ${escapeHtml(booking.label_fr)}<br>${escapeHtml(booking.office_name_fr)}</p>
       <div class="row">
-        <button class="button solid" type="button" data-ref="${booking.ref}" data-action="confirm">Confirmer</button>
-        <button class="button" type="button" data-ref="${booking.ref}" data-action="cancel">Annuler</button>
+        <button class="button solid" type="button" data-ref="${escapeHtml(booking.ref)}" data-action="confirm">Confirmer</button>
+        <button class="button" type="button" data-ref="${escapeHtml(booking.ref)}" data-action="cancel">Annuler</button>
       </div>
-      ${options ? `<label>Déplacer<select>${options}</select></label><button class="button" type="button" data-ref="${booking.ref}" data-action="move">Déplacer ici</button>` : ""}
+      ${options ? `<label>Déplacer<select>${options}</select></label><button class="button" type="button" data-ref="${escapeHtml(booking.ref)}" data-action="move">Déplacer ici</button>` : ""}
     </article>`;
   });
-  const notes = handoffs.map((item) => `<article class="card"><h3>Message ${item.id}</h3><p>${escapeHtml(item.summary)}</p></article>`);
+  const notes = handoffs.map((item) => `<article class="card"><h3>Message ${escapeHtml(item.id)}</h3><p>${escapeHtml(item.summary)}</p></article>`);
   desk.innerHTML = cards.concat(notes).join("");
 }
 
 function addBubble(role, content, caption) {
   const node = document.createElement("div");
   node.className = `bubble ${role}`;
-  node.innerHTML = `${caption ? `<small>${caption}</small>` : ""}${escapeHtml(content)}`;
+  const captionHtml = caption ? `<small>${escapeHtml(caption)}</small>` : "";
+  node.innerHTML = `${captionHtml}${escapeHtml(content)}`;
   log.append(node);
 }
 
 function escapeHtml(value) {
-  return String(value).replace(/[&<>]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[char]));
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[char]));
 }
 
 fetch("/api/staff/queue").then((response) => response.json()).then(renderDesk).catch(() => {});
